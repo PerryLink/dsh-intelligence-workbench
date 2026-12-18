@@ -1,0 +1,41 @@
+# dsh-intelligence-workbench
+
+DeepSeek Harness 的**行业研究与投研工作台**（skill-only 插件）。它只注册 `intelligence-industry` 和 `intelligence-investment` 两个 skill，把已安装的行业/基金研究工具串成“问题 → 证据 → 报告/数据包”的只读流程；不新增工具、存储、网络或模型调用。
+
+> 社区插件，与 DeepSeek 官方无关。
+
+## 安装与前置
+
+```sh
+dsh plugin add dsh-research-suite
+dsh plugin add dsh-industry-research
+dsh plugin add dsh-fund-research
+dsh plugin add dsh-deliverables
+dsh plugin add dsh-intelligence-workbench
+```
+
+行业/基金包当前若尚未发布到 npm，按各自 README 的固定 GitHub commit 安装。
+
+## 它做什么
+
+- `intelligence-industry`：行业地图、政策/新闻跟踪、公司扫描、行业报告；每条数字要求来源与日期。
+- `intelligence-investment`：基金/公司研究、快照、对比、组合分析与投资 memo；保留核验状态与缺口。
+- 通过 `dsh-deliverables` 的 `research-deliver` 生成 HTML/Word/PPT；未安装时保留报告文件与 Markdown。
+- 所有输入、来源、快照和缺口显式记录。
+
+## 边界
+
+- 不做通用 deep research、搜索/抓取替代、投资建议、荐股、交易或收益预测。
+- 不使用付费/登录/受限来源；数字必须有来源与日期，缺口必须显式。
+- 不把模型估计值写成事实；不隐藏 `verified` / `mismatch` / `not_found` 状态。
+- 不替代分析师/投资决策；不承诺回报或准确性。
+
+## 验证
+
+```sh
+npm test
+```
+
+## License
+
+Apache-2.0
