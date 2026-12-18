@@ -7,7 +7,7 @@ DeepSeek Harness 的**行业研究与投研工作台**（skill-only 插件）。
 ## 安装与前置
 
 ```sh
-dsh plugin add dsh-research-suite
+dsh plugin add @perrylink/dsh-research-suite
 dsh plugin add dsh-industry-research
 dsh plugin add dsh-fund-research
 dsh plugin add dsh-deliverables
