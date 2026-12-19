@@ -8,6 +8,8 @@
 
 ## 最小验收
 
+可在 Web 的 preset 列表选择 **Industry & investment research**（本包提供），也可继续用 Standard + `/intelligence`。
+
 1. Standard 预设中，输入 `/intelligence industry`（或直接说“用 intelligence-industry 技能做新型储能行业研究”）。
 2. 期望：先问范围/来源；每条数字带来源/日期；缺口显式；不预测、不荐股、不交易；保留 verified/mismatch/not_found。
 3. `/intelligence investment` 走 `fund_search` → 快照/对比，不输出交易建议。
