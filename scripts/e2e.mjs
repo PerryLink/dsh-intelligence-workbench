@@ -13,7 +13,7 @@ const run = args => {
   return r.stdout
 }
 try {
-  for (const spec of ['@perrylink/dsh-research-suite@0.1.18', 'dsh-industry-research@0.3.38', 'dsh-fund-research@0.6.0', 'dsh-deliverables@0.1.1', root]) {
+  for (const spec of ['@perrylink/dsh-research-suite@0.1.18', 'dsh-industry-research@0.3.38', 'dsh-fund-research@0.6.0', 'dsh-deliverables@0.1.2', root]) {
     run(['plugin', '--profile', profile, 'add', spec])
   }
   const config = run(['--profile', profile, '--dump-config'])

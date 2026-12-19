@@ -1,6 +1,6 @@
 {
   "name": "dsh-intelligence-workbench",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Industry and investment research workbench for DeepSeek Harness: registers intelligence-industry and intelligence-investment skills that orchestrate existing industry/fund research tools and evidence outputs.",
   "type": "module",
   "main": "./index.js",
@@ -15,6 +15,7 @@
     "scripts",
     "cordis.patch.yml",
     "README.md",
+    "README-en.md",
     "CHANGELOG.md",
     "LICENSE"
   ],
