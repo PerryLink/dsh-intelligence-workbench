@@ -8,6 +8,7 @@ test('loads the intelligence skills', () => {
   for (const skill of skills) {
     assert.ok(skill.description.length > 20)
     assert.ok(skill.whenToUse.length > 10)
+    assert.match(skill.content, /未运行/u)
   }
   assert.ok(skills.find(skill => skill.name === 'intelligence-industry').content.includes('industry_map'))
   assert.ok(skills.find(skill => skill.name === 'intelligence-investment').content.includes('fund_research'))
@@ -36,4 +37,25 @@ test('registers the skill and honours enabled', () => {
   registered.length = 0
   apply(ctx, { enabled: false })
   assert.equal(registered.length, 0)
+})
+
+test('registers the /intelligence discovery command', () => {
+  const commands = []
+  const ctx = {
+    get: name => name === 'skills'
+      ? { register: () => () => {} }
+      : name === 'commands'
+        ? { register: command => { commands.push(command); return () => {} } }
+        : undefined,
+    effect: fn => fn(),
+  }
+  apply(ctx, {})
+  assert.deepEqual(commands.map(command => command.name), ['intelligence'])
+  const sent = []
+  const result = commands[0].handler({ agent: { steer: message => sent.push(message) }, rawInput: '储能行业' })
+  assert.equal(result.kind, 'success')
+  assert.match(result.text, /已交给/u)
+  assert.equal(sent.length, 1)
+  assert.match(sent[0].content[0].text, /intelligence-industry/u)
+  assert.match(sent[0].content[0].text, /储能行业/u)
 })

@@ -11,7 +11,7 @@ whenToUse: 用户要做基金/公司投研、基金对比、组合穿透、投�
 - `dsh-fund-research`：`fund_search`、`fund_research`、`fund_snapshot`、`fund_compare`、`fund_portfolio`。
 - `dsh-industry-research`：需要行业/公司背景时用 `industry_map`、`company_scan`、`industry_report`。
 - `dsh-deliverables`：需要 HTML/Word/PPT 时调用 `research-deliver`。
-- 工具缺失时停止；不要用记忆中的净值/持仓/收益替代工具数据。
+- 工具缺失时停止并写“未运行”；不要用记忆中的净值/持仓/收益替代工具数据。
 
 ## 硬规则
 
