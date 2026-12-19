@@ -20,6 +20,7 @@ try {
   for (const id of ['dsh-intelligence-workbench', 'dsh-industry-research', 'dsh-fund-research', 'dsh-research-suite', 'dsh-deliverables']) {
     if (!config.includes(`id: ${id}`)) throw new Error(`missing plugin row: ${id}`)
   }
+  if (!config.includes('id: preset-intelligence')) throw new Error('missing preset-intelligence row')
   console.log('PASS intelligence profile install')
 } finally {
   rmSync(home, { recursive: true, force: true })
