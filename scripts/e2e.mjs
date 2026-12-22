@@ -13,11 +13,11 @@ const run = args => {
   return r.stdout
 }
 try {
-  for (const spec of ['@perrylink/dsh-research-suite@0.1.18', 'dsh-industry-research@0.3.38', 'dsh-fund-research@0.6.0', 'dsh-deliverables@0.1.2', root]) {
+  for (const spec of ['dsh-research-pack@0.1.27', 'dsh-industry-research@0.3.38', 'dsh-fund-research@0.6.0', 'dsh-deliverables@0.1.2', root]) {
     run(['plugin', '--profile', profile, 'add', spec])
   }
   const config = run(['--profile', profile, '--dump-config'])
-  for (const id of ['dsh-intelligence-workbench', 'dsh-industry-research', 'dsh-fund-research', 'dsh-research-suite', 'dsh-deliverables']) {
+  for (const id of ['dsh-intelligence-workbench', 'dsh-industry-research', 'dsh-fund-research', 'dsh-research-pack', 'dsh-deliverables']) {
     if (!config.includes(`id: ${id}`)) throw new Error(`missing plugin row: ${id}`)
   }
   if (!config.includes('id: preset-intelligence')) throw new Error('missing preset-intelligence row')

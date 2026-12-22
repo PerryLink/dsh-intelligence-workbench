@@ -1,75 +1,113 @@
 # dsh-intelligence-workbench
 
-An **industry and investment research workbench** (skill-only plugin) for DeepSeek Harness. It registers the `intelligence-industry` and `intelligence-investment` skills, the `/intelligence` command, and an `Industry & investment research` preset built from existing host plugins. The skills chain installed industry/fund research tools into a read-only flow: question → evidence → report/data pack. It adds no tools, storage, network access or model calls.
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-> **Unofficial plugin**: community-maintained, not affiliated with or endorsed by DeepSeek; not reviewed, certified or security-audited by DeepSeek.
-> 中文: [README.md](README.md)
+[中文](README.md)
 
-Last verified: 2026-12-19 · DeepSeek Harness `0.3.0-rc.4` (`dsh --version`) · Node `v24.22.3`.
+Industry and investment research workbench (skill-only + preset) for DeepSeek Harness (DSH). Registers the `intelligence-industry` and `intelligence-investment` skills, `/intelligence` command, and `Industry & investment research` preset to orchestrate installed research plugins into an evidence-backed read-only workflow.
 
-## Install (npm)
+## Overview
 
-Version 0.1.3 is available on npm:
+`dsh-intelligence-workbench` structures industry analysis and fund/company research into a repeatable read-only pipeline: **scope lock → evidence gathering & verification → report/data deliverable**. Every figure must carry a source and date, verification states (`verified`, `mismatch`, `not_found`) and gaps remain explicit, and missing companion tools are reported as "not run". The package adds no new tools, storage, network endpoints, or model calls.
 
-```sh
-dsh plugin --profile <name> add dsh-intelligence-workbench@0.1.3
-```
+## Quick Start
 
-Alternatively, download `dsh-intelligence-workbench-0.1.2.tgz` from the [latest Release](https://github.com/PerryLink/dsh-intelligence-workbench/releases/latest) and install it offline:
+1. Install the workbench and prerequisite research plugins:
 
-```sh
-dsh plugin --profile <name> add ./dsh-intelligence-workbench-0.1.2.tgz
-```
-
-Prerequisites:
-
-```sh
-dsh plugin --profile <name> add @perrylink/dsh-research-suite
+```bash
+dsh plugin --profile <name> add dsh-intelligence-workbench
+dsh plugin --profile <name> add dsh-research-pack
 dsh plugin --profile <name> add dsh-industry-research
 dsh plugin --profile <name> add dsh-fund-research
 dsh plugin --profile <name> add dsh-deliverables
 ```
 
-If an industry/fund package is not yet on npm, install it from its README via a pinned GitHub commit. Add `dsh-research-report` when you need cross-report evidence.
+2. Launch `dsh web` or `dsh tui` and select the **Industry & investment research** preset (or stay on **Standard** and invoke `/intelligence`).
 
-## 3–5 minute quick start
+3. Start a workflow in chat:
 
-1. Install this package and the prerequisites above.
-2. Start the profile (for example `dsh web`), choose **Industry & investment research** in the preset list if the host lists it, or stay on **Standard** and use `/intelligence`.
-3. Type `/intelligence industry new energy storage industry research` or `/intelligence investment fund comparison`, then provide `samples/industry-input.md` and/or `samples/fund-input.csv` (confirm fund codes and types with `fund_search` before use).
-4. Expected behavior: lock industry, region, time window, comparison set and output format first; every number carries a source and date; keep `verified`/`mismatch`/`not_found` states and explicit gaps; missing tools are reported as “not run”.
-5. Boundaries: no price/return predictions, no stock recommendations, no trading; no scraping paid/login/restricted sources; model knowledge is not a source.
-6. The `Industry & investment research` preset only composes existing host plugins and adds a persona constraint (`cordis.patch.yml` entry `preset-intelligence`, `id: intelligence`); it implements no UI and adds no tools. See [samples/README.md](samples/README.md) for synthetic samples and acceptance steps.
+```text
+/intelligence industry energy storage market overview
+/intelligence investment fund comparison
+```
 
-## What it does
+Try the bundled synthetic fixtures `samples/industry-input.md` and `samples/fund-input.csv` (verify fund codes and types with `fund_search` first).
 
-- `intelligence-industry`: industry maps, policy/news tracking, company scans and industry reports; every number needs a source and date.
-- `intelligence-investment`: fund/company research, snapshots, comparison, portfolio look-through and investment memos; verify status and gaps are preserved.
-- Produces HTML/Word/PPT through `research-deliver` from `dsh-deliverables`; without it, keeps report files and Markdown.
-- Records all inputs, sources, snapshots and gaps explicitly.
+## Core Capabilities
 
-## Security, permissions and data
+- **Industry Research Skill (`intelligence-industry`)**: Guides industry mapping, policy/news tracking, company scans, and sector reports with mandatory source and date attribution.
+- **Investment Research Skill (`intelligence-investment`)**: Guides fund/company profiles, snapshots, peer comparisons, portfolio analysis, and investment memos with explicit `verified` / `mismatch` / `not_found` flags and gaps.
+- **Multi-Format Deliverables**: Delegates to `research-deliver` (when `dsh-deliverables` is installed) for HTML, Word, or PPT outputs; otherwise emits structured Markdown reports and evidence logs.
+- **Transparent Degradation**: Explicitly reports "not run" when companion tools are missing rather than substituting LLM recall for primary sources.
 
-- **Skill-only plus an existing-plugin preset**: runtime code only loads the skills and registers commands; the preset composes existing host plugins and defines no new tools, storage or external endpoint.
-- **Permissions**: calls only installed industry/fund research tools; no scraping of paid/login/restricted sources; actual permissions come from the prerequisite packages and the DSH permission model.
-- **Credentials**: never reads, stores or transmits passwords, OTPs, verification codes or API keys.
-- **Data**: the package itself sends no data out; raw paid material, internal confidential data and personal information do not go to the model, logs or screenshots. Host web/fs tools reused by the preset remain governed by DSH and profile permissions.
-- **Telemetry**: none. No analytics, crash reporting or external endpoints.
+## How It Works
 
-## Boundaries
+The plugin registers the `intelligence-industry` and `intelligence-investment` skills, the `/intelligence` command, and `preset-intelligence` (`id: intelligence`, displayed as **Industry & investment research**) in `cordis.patch.yml`, composing already-installed host research tools under strict evidence-sourcing rules.
 
-- No general deep research, search/scraping replacement, investment advice, stock picks, trading or return forecasts.
-- No paid/login/restricted sources; numbers require a source and date, and gaps must be explicit.
-- No model estimates presented as facts; do not hide `verified` / `mismatch` / `not_found` states.
-- Does not replace the analyst or investment decision; no return or accuracy promise.
+## Commands, Tools & UI
 
-## Compatibility and verification
+This plugin registers 2 skills, 1 command, and 1 agent preset, with no new tools or Web UI:
 
-- `engines.node`: `^22.19.0 || >=24.0.0`; `engines.dsh`: covers `0.2.x` through `<0.4.0-0`. Verified with DeepSeek Harness `0.3.0-rc.4` and Node `v24.22.3`; as of 2026-12-19 `0.3.0` final had not been released, so no claim is made for `0.3.0` final.
-- 2026-12-19: `npm test` **11/11 passed** (skill loading, frontmatter edges, command registration/fallback, package metadata).
-- 2026-12-19: installed this package's tarball into a temporary `DSH_HOME` profile and confirmed its plugin row in `--dump-config`; all five workbench packages install this way.
-- No real online or model-driven research was run; `samples/` is synthetic, and `demo.html` is a static demo page, not a DSH screenshot, and not investment advice. The bundled `scripts/e2e.mjs` can smoke-test the install chain.
+| Type | Name | Description |
+| --- | --- | --- |
+| Skill | `intelligence-industry` | Orchestrates industry maps, policy tracking, company scans, and sector reports |
+| Skill | `intelligence-investment` | Orchestrates fund/company research, snapshots, comparisons, and investment memos |
+| Command | `/intelligence` | Launches industry or investment workflows (e.g. `/intelligence industry ...`) |
+| Preset | `Industry & investment research` (`id: intelligence`) | Composes existing research plugins with read-only evidence rules |
 
-## License
+See [docs/configuration.md](docs/configuration.md) for prerequisite packages and sample fixtures.
 
-Apache-2.0
+## Configuration
+
+No Schemastery config keys or standalone storage directories are defined. See [docs/configuration.md](docs/configuration.md) for preset composition and companion plugins.
+
+## Security Boundaries, Permissions & Known Limitations
+
+- **No Investment Advice or Trading**: Never predicts prices/returns, recommends securities, or executes trades; does not replace licensed analysts or investment decisions.
+- **Public & Authorized Sources Only**: Does not scrape paywalled, authenticated, or restricted sources; never presents model estimates as verified facts or hides `verified` / `mismatch` / `not_found` states.
+- **Zero Credentials & Zero Telemetry**: Never reads or forwards passwords, OTPs, CAPTCHAs, or API keys; zero network calls and zero telemetry; paid materials, confidential memos, and PII stay out of model context, logs, and screenshots.
+- **Verification Scope**: Unit tests verify skill loading, frontmatter boundaries, and command registration; `samples/` contains synthetic fixtures and `demo.html` is a static demo page only.
+
+## Compatibility
+
+<!-- automd:compat -->
+Node >=24.9.0 <25 | DSH >=0.3.0-rc.4 <0.4.0-0 | License: Apache-2.0
+<!-- /automd:compat -->
+
+<!-- automd:npm-downloads -->
+> npm total downloads: **734** (2026-12-19 to 2026-12-21, [official API](https://api.npmjs.org/downloads/point/2026-12-19:2026-12-21/dsh-intelligence-workbench); raw npm count incl. CI/mirrors/bots)
+<!-- /automd:npm-downloads -->
+
+Pure ESM with zero runtime dependencies.
+
+## Extensions & Advanced Usage
+
+- **Cross-Report Evidence**: Add `dsh-research-report` to share structured evidence ledgers across multiple reports.
+- **Install-Chain Smoke Test**: Run `npm run e2e` (`node scripts/e2e.mjs`) to verify the local install chain.
+
+## FAQ
+
+**Can I run the workbench without `dsh-fund-research` installed?**
+Yes. The skills load normally and explicitly mark steps needing missing tools as "not run" instead of fabricating fund figures from memory.
+
+**Will the workbench give buy/sell ratings or return forecasts?**
+No. It is strictly a read-only evidence synthesis and comparison workbench without stock picks, price predictions, or trading actions.
+
+**Does `/intelligence` work under the Standard preset?**
+Yes. You can invoke `/intelligence` directly in the Standard preset without switching presets.
+
+## Ecosystem & Interoperability
+
+`dsh-intelligence-workbench` is the orchestration layer for PerryLink's DSH research suite, pairing with `dsh-research-pack`, `dsh-industry-research`, `dsh-fund-research`, `dsh-research-report`, and `dsh-deliverables`. See [docs/family.md](docs/family.md) for the full catalog.
+
+## Development & License
+
+```bash
+npm test
+# or
+node --test test/*.test.mjs
+```
+
+Released under the [Apache-2.0](LICENSE) license. Community plugin, not affiliated with DeepSeek.
+
+<!-- automd:footer -->
