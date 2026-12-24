@@ -1,6 +1,6 @@
 {
   "name": "dsh-intelligence-workbench",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Industry and investment research workbench for DeepSeek Harness: registers intelligence-industry and intelligence-investment skills that orchestrate existing industry/fund research tools and evidence outputs.",
   "type": "module",
   "main": "./index.js",
@@ -39,7 +39,7 @@
   ],
   "engines": {
     "node": ">=24.9.0 <25",
-    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",
