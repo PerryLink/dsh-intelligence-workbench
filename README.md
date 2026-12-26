@@ -31,6 +31,8 @@ dsh plugin --profile <name> add dsh-deliverables
 /intelligence investment 基金对比
 ```
 
+> **使用前注意**：本工作台及 `dsh-deliverables` 均为**纯技能插件（CLI 安装，Desktop GUI 列表显示 `not-bundle` 属正常现象）**；前置研究套件推荐安装 `dsh-research-pack`（旧名 `dsh-research-suite`），缺失工具的步骤会自动标注“未运行”。
+
 可结合仓库自带的合成样例 `samples/industry-input.md`、`samples/fund-input.csv`（使用前先用 `fund_search` 确认基金代码与类型）体验流程。
 
 ## 核心能力

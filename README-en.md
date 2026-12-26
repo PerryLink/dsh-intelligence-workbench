@@ -31,6 +31,8 @@ dsh plugin --profile <name> add dsh-deliverables
 /intelligence investment fund comparison
 ```
 
+> **Before you start**: Both this workbench and `dsh-deliverables` are **skill-only plugins (CLI-installed; showing `not-bundle` in Desktop GUI is expected)**. Install the canonical research suite `dsh-research-pack` (formerly `dsh-research-suite`); steps missing companion tools are reported as "not run".
+
 Try the bundled synthetic fixtures `samples/industry-input.md` and `samples/fund-input.csv` (verify fund codes and types with `fund_search` first).
 
 ## Core Capabilities
