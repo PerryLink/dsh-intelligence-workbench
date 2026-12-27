@@ -6,6 +6,11 @@
 
 面向 DeepSeek Harness（DSH）的行业研究与投研工作台（skill-only + 既有插件预设），注册 `intelligence-industry`、`intelligence-investment` 两个技能、`/intelligence` 命令与 `Industry & investment research` 预设，将已安装的行业与基金研究工具串联为可溯源的只读研究流程。
 
+
+### 装完后第一句试试
+
+> 使用 dsh-intelligence-workbench 对当前工作区执行一次快速检查并输出结构化摘要。
+
 ## 简介
 
 `dsh-intelligence-workbench` 面向行业分析与基金/公司投研场景，把宿主中已安装的研究工具编排为「锁定范围 → 证据采集与核验 → 报告/数据包交付」的标准化只读流程。工作台要求每条数字附带来源与日期，显式保留 `verified` / `mismatch` / `not_found` 核验状态与缺口，并在缺少前置工具时如实标注「未运行」。本包自身不新增工具、独立存储、网络端点或模型调用。
@@ -34,6 +39,11 @@ dsh plugin --profile <name> add dsh-deliverables
 > **使用前注意**：本工作台及 `dsh-deliverables` 均为**纯技能插件（CLI 安装，Desktop GUI 列表显示 `not-bundle` 属正常现象）**；前置研究套件推荐安装 `dsh-research-pack`（旧名 `dsh-research-suite`），缺失工具的步骤会自动标注“未运行”。
 
 可结合仓库自带的合成样例 `samples/industry-input.md`、`samples/fund-input.csv`（使用前先用 `fund_search` 确认基金代码与类型）体验流程。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -73,7 +83,7 @@ dsh plugin --profile <name> add dsh-deliverables
 ## 兼容性
 
 <!-- automd:compat -->
-Node >=24.9.0 <25 | DSH >=0.4.0-alpha.1 <0.5.0-0 | License: Apache-2.0
+Node >=24.9.0 <25 | DSH >=0.4.0-rc.1 <0.5.0-0 | License: Apache-2.0
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
