@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "行业与投研工作台",
+    "description": "面向 DeepSeek Harness 的行业研究与投研工作台（skill-only + 预设）：注册 intelligence-industry、intelligence-investment 技能、/intelligence 命令与 Industry & investment research 预设。",
+    "detail": "docs/MARKET-zh.md"
+  }
+}
